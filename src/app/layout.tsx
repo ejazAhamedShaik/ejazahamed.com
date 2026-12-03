@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { siteConfig } from '@/lib/data'
 import { LetsTalkProvider, LetsTalkModal } from '@/components/features/lets-talk'
+import { ErrorBoundary } from '@/components/ui/error-boundary'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -77,10 +78,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="noise-bg min-h-screen flex flex-col bg-void text-ink">
-        <LetsTalkProvider>
-          {children}
-          <LetsTalkModal />
-        </LetsTalkProvider>
+        <ErrorBoundary>
+          <LetsTalkProvider>
+            {children}
+            <LetsTalkModal />
+          </LetsTalkProvider>
+        </ErrorBoundary>
       </body>
     </html>
   )
